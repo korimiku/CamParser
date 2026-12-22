@@ -2,7 +2,9 @@ package src;
 
 import src.modules.Parse;
 import src.utils.CmdUtils;
+import src.utils.FileUtils;
 
+import java.io.File;
 import java.util.*;
 
 public class Main {
@@ -23,20 +25,35 @@ public class Main {
                     System.out.println();
                     System.out.println("Type country code: ");
                 } else {
-                    // do something
-                    System.out.println("Parsing...");
-                    List<String> camIps = new ArrayList<>(Parse.parseRawCamIps(choice));
-                    System.out.println("Done.");
-                    System.out.println("Print ips?(yes/no)");
-                    String choice2 = scanner.nextLine();
-                    if(choice2.equals("yes")) {
-                        for(String camIp : camIps) {
-                            System.out.println();
-                            System.out.println(camIp);
-                        }
+
+                    System.out.println("1)Search cam 2)Deep search cam");
+                    String choise2 = scanner.nextLine();
+                    List<String> camIps = new ArrayList<>();
+                    if(choise2.equals("1")) {
+                        System.out.println("\nParsing...");
+                        camIps = Parse.parseCamIps(choice);
+                    }else if(choise2.equals("2")) {
+                        System.out.println("\nParsing...");
+                        camIps = Parse.deepParseCamIps(choice);
                     }
-                    start = false;
+                    System.out.println("Done.");
+                    System.out.println("\n1)Print Ips 2)Write to File");
+                    String choice3 = scanner.nextLine();
+                        switch (choice3) {
+                            case "1":
+                                for(String camIp : camIps) {
+                                    System.out.println();
+                                    System.out.println(camIp);
+                                }
+                                break;
+                            case "2":
+                                File file = new File(choice + ".txt");
+                                FileUtils.writeToFile(file, camIps);
+                                System.out.println("\nSuccess");
+                                break;
+                        }
                 }
+                start = false;
             }else {
                 start = false;
             }
