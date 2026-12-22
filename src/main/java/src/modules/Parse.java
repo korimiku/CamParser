@@ -71,6 +71,7 @@ public class Parse {
             countryPageMatcher.find();
             ipList.add(countryPageMatcher.group());
             checked += 1;
+            countryPageMatcher.reset();
         }
 
         return ipList;
@@ -116,6 +117,7 @@ public class Parse {
                 countryPageMatcher.find();
                 String camIp  = countryPageMatcher.group();
                 if(!ipList.contains(camIp)) ipList.add(camIp);
+                countryPageMatcher.reset();
             }
             checked += 1;
 
